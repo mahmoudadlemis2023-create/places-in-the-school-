@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>🏫 أماكن في المدرسة - عربي ب</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --places:#1565c0;
+  --verbs:#00796b;
+  --adjectives:#6a1b9a;
+  --sight:#e65c00;
+  --bg1:#e3f2fd;--bg2:#e8f5e9;--bg3:#f3e5f5;
+}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:linear-gradient(135deg,#e3f2fd 0%,#e8f5e9 40%,#fff8e1 75%,#fce4ec 100%);
+  min-height:100vh;
+  padding-bottom:60px;
+  overflow-x:hidden;
+}
+
+/* floating shapes */
+.bg-shape{
+  position:fixed;border-radius:50%;opacity:.07;pointer-events:none;z-index:0;
+}
+.bg-shape:nth-child(1){width:320px;height:320px;background:#1565c0;top:-80px;right:-80px}
+.bg-shape:nth-child(2){width:220px;height:220px;background:#00796b;bottom:60px;left:-60px}
+.bg-shape:nth-child(3){width:180px;height:180px;background:#e65c00;top:40%;right:-40px}
+
+/* HEADER */
+header{text-align:center;padding:28px 16px 12px;position:relative;z-index:2}
+.hbubble{
+  display:inline-block;
+  background:linear-gradient(135deg,#1565c0,#0097a7,#43cea2);
+  border-radius:28px;padding:16px 40px;
+  box-shadow:0 8px 28px rgba(21,101,192,.35);
+}
+.school-icon{font-size:2.2rem;margin-bottom:4px}
+.hbubble h1{font-family:'Fredoka One',cursive;font-size:clamp(1.6rem,5vw,2.8rem);color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.2)}
+.hbubble p{color:rgba(255,255,255,.92);font-size:.92rem;margin-top:4px;font-weight:700}
+.subtitle{color:rgba(255,255,255,.8);font-size:.82rem;margin-top:2px}
+
+/* TABS */
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:18px 14px 6px;position:relative;z-index:2}
+.tb{
+  font-family:'Tajawal',sans-serif;font-size:.9rem;font-weight:700;
+  padding:9px 18px;border:none;border-radius:50px;cursor:pointer;
+  background:#fff;color:#555;
+  box-shadow:0 3px 10px rgba(0,0,0,.1);
+  transition:all .22s cubic-bezier(.34,1.56,.64,1);
+  -webkit-tap-highlight-color:transparent;
+}
+.tb:hover{transform:translateY(-3px) scale(1.05)}
+.tb.on{color:#fff;transform:translateY(-3px) scale(1.06);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.tb[data-c="all"].on    {background:linear-gradient(135deg,#1565c0,#43cea2)}
+.tb[data-c="places"].on {background:linear-gradient(135deg,#1565c0,#42a5f5)}
+.tb[data-c="verbs"].on  {background:linear-gradient(135deg,#00796b,#80cbc4)}
+.tb[data-c="adj"].on    {background:linear-gradient(135deg,#6a1b9a,#ce93d8)}
+.tb[data-c="sight"].on  {background:linear-gradient(135deg,#e65c00,#f9d423);color:#4a1800}
+
+/* SEARCH */
+.sw{display:flex;justify-content:center;padding:10px 16px 4px}
+.si{
+  font-family:'Tajawal',sans-serif;font-size:1rem;
+  padding:11px 20px;border-radius:50px;
+  border:2px solid #e0e0e0;outline:none;
+  width:100%;max-width:400px;text-align:right;
+  box-shadow:0 3px 8px rgba(0,0,0,.07);
+  transition:border-color .2s,box-shadow .2s;background:#fff;color:#333;
+}
+.si:focus{border-color:#1565c0;box-shadow:0 0 0 3px rgba(21,101,192,.18)}
+
+/* COUNT */
+.cnt{text-align:center;color:#999;font-size:.82rem;padding:4px;margin-bottom:4px}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:18px;padding:16px 22px;
+  max-width:1400px;margin:0 auto;
+  position:relative;z-index:1;
+}
+
+/* CARD */
+.card{
+  background:#fff;border-radius:22px;
+  box-shadow:0 5px 20px rgba(0,0,0,.09);
+  padding:20px 16px 16px;
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  border:2.5px solid transparent;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .22s;
+  animation:ci .45s cubic-bezier(.34,1.56,.64,1) both;
+  position:relative;overflow:hidden;
+}
+@keyframes ci{from{opacity:0;transform:translateY(28px) scale(.9)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-7px) scale(1.02);box-shadow:0 16px 38px rgba(0,0,0,.13)}
+
+.card[data-c="places"] {border-color:#1565c0;background:linear-gradient(160deg,#e3f0ff 0%,#fff 55%)}
+.card[data-c="verbs"]  {border-color:#00796b;background:linear-gradient(160deg,#e0f7f4 0%,#fff 55%)}
+.card[data-c="adj"]    {border-color:#6a1b9a;background:linear-gradient(160deg,#f3e5f5 0%,#fff 55%)}
+.card[data-c="sight"]  {border-color:#e65c00;background:linear-gradient(160deg,#fff4ec 0%,#fff 55%)}
+
+/* EMOJI SPHERE */
+.esph{
+  width:72px;height:72px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.2rem;line-height:1;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,.18));
+  animation:ef 3s ease-in-out infinite;
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1),filter .25s;
+  flex-shrink:0;
+}
+.card:hover .esph{transform:scale(1.2) rotate(-8deg);animation:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,.22))}
+@keyframes ef{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+.card[data-c="places"] .esph{background:radial-gradient(circle at 35% 35%,#90caf9,#1565c0 60%,#0d47a1)}
+.card[data-c="verbs"]  .esph{background:radial-gradient(circle at 35% 35%,#80cbc4,#00796b 60%,#004d40)}
+.card[data-c="adj"]    .esph{background:radial-gradient(circle at 35% 35%,#ce93d8,#6a1b9a 60%,#38006b)}
+.card[data-c="sight"]  .esph{background:radial-gradient(circle at 35% 35%,#ffcc80,#e65c00 60%,#7a2f00)}
+
+/* ARABIC WORD */
+.aw{font-size:1.4rem;font-weight:900;text-align:center;line-height:1.3}
+.card[data-c="places"] .aw{color:#0d47a1}
+.card[data-c="verbs"]  .aw{color:#004d40}
+.card[data-c="adj"]    .aw{color:#38006b}
+.card[data-c="sight"]  .aw{color:#7a2f00}
+
+/* TRANSLITERATION */
+.tr{font-size:.78rem;color:#999;text-align:center;font-style:italic;direction:ltr}
+
+/* BADGE */
+.badge{
+  font-size:.88rem;font-weight:700;
+  padding:4px 14px;border-radius:20px;color:#fff;
+}
+.card[data-c="places"] .badge{background:linear-gradient(90deg,#1565c0,#42a5f5)}
+.card[data-c="verbs"]  .badge{background:linear-gradient(90deg,#00796b,#80cbc4)}
+.card[data-c="adj"]    .badge{background:linear-gradient(90deg,#6a1b9a,#ce93d8)}
+.card[data-c="sight"]  .badge{background:linear-gradient(90deg,#e65c00,#f9d423);color:#4a1800}
+
+/* EXAMPLE */
+.ex{
+  font-size:.83rem;color:#666;text-align:center;
+  line-height:1.65;padding:6px 8px;
+  background:rgba(0,0,0,.03);border-radius:10px;width:100%;
+}
+
+/* SOUND BTN */
+.sbtn{
+  width:50px;height:50px;border-radius:50%;border:none;cursor:pointer;
+  font-size:1.5rem;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.15);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;
+  -webkit-tap-highlight-color:transparent;
+  position:relative;overflow:hidden;
+  user-select:none;-webkit-user-select:none;
+}
+.sbtn:hover{transform:scale(1.18);box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.sbtn:active{transform:scale(.93)}
+.sbtn.playing{animation:spin .6s ease}
+@keyframes spin{0%{transform:scale(1.3) rotate(0)}50%{transform:scale(1.1) rotate(-20deg)}100%{transform:scale(1) rotate(0)}}
+
+.card[data-c="places"] .sbtn{background:linear-gradient(135deg,#1565c0,#42a5f5)}
+.card[data-c="verbs"]  .sbtn{background:linear-gradient(135deg,#00796b,#80cbc4)}
+.card[data-c="adj"]    .sbtn{background:linear-gradient(135deg,#6a1b9a,#ce93d8)}
+.card[data-c="sight"]  .sbtn{background:linear-gradient(135deg,#e65c00,#f9d423)}
+
+.card.playing{animation:ring .5s ease}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(21,101,192,.4)}70%{box-shadow:0 0 0 16px rgba(21,101,192,0)}100%{box-shadow:0 5px 20px rgba(0,0,0,.09)}}
+
+/* NO RESULTS */
+.nores{text-align:center;padding:60px 20px;color:#ccc;font-size:1.2rem;grid-column:1/-1}
+
+/* TOAST */
+#toast{
+  position:fixed;bottom:28px;left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:#333;color:#fff;padding:10px 22px;
+  border-radius:50px;font-size:.9rem;
+  opacity:0;pointer-events:none;
+  transition:all .3s;z-index:999;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* FLOATING ELEMENTS */
+.floater{
+  position:fixed;pointer-events:none;
+  font-size:1.4rem;z-index:0;
+  animation:floatUp linear infinite;
+  opacity:0;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0deg);opacity:0}
+  10%{opacity:.45}
+  90%{opacity:.3}
+  100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+/* KNOWLEDGE ORGANIZER badge */
+.ko-badge{
+  display:inline-block;
+  background:linear-gradient(90deg,#f9d423,#e65c00);
+  color:#fff;font-weight:900;font-size:.8rem;
+  padding:3px 14px;border-radius:20px;
+  margin-top:6px;letter-spacing:.5px;
+}
+
+/* CATEGORY LABEL */
+.cat-label{
+  font-size:.7rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:1px;
+  padding:2px 10px;border-radius:10px;opacity:.7;
+}
+.card[data-c="places"] .cat-label{background:#e3f0ff;color:#1565c0}
+.card[data-c="verbs"]  .cat-label{background:#e0f7f4;color:#00796b}
+.card[data-c="adj"]    .cat-label{background:#f3e5f5;color:#6a1b9a}
+.card[data-c="sight"]  .cat-label{background:#fff4ec;color:#e65c00}
+
+/* SECTION TITLE */
+.section-title{
+  text-align:center;font-family:'Fredoka One',cursive;
+  font-size:1.1rem;color:#555;
+  padding:10px 0 0;grid-column:1/-1;
+  border-top:2px dashed #e0e0e0;margin-top:6px;
+}
+
+@media(max-width:480px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:12px 12px}
+  .esph{width:58px;height:58px;font-size:1.8rem}
+  .aw{font-size:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-shape"></div>
+<div class="bg-shape"></div>
+<div class="bg-shape"></div>
+
+<header>
+  <div class="hbubble">
+    <div class="school-icon">🏫</div>
+    <h1>أماكن في المدرسة</h1>
+    <p>عربي ب — الصف الثالث</p>
+    <div class="subtitle">Y3 · My School · Places in the School</div>
+    <div class="ko-badge">KNOWLEDGE ORGANIZER</div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tb on" data-c="all" onclick="setCat('all',this)">🌟 الكل</button>
+  <button class="tb" data-c="places" onclick="setCat('places',this)">🏫 أماكن</button>
+  <button class="tb" data-c="verbs" onclick="setCat('verbs',this)">🏃 أفعال</button>
+  <button class="tb" data-c="adj" onclick="setCat('adj',this)">🎨 صفات</button>
+  <button class="tb" data-c="sight" onclick="setCat('sight',this)">👁️ كلمات البصر</button>
+</div>
+
+<div class="sw">
+  <input class="si" id="Q" placeholder="🔍 ابحث عن كلمة..." oninput="render()">
+</div>
+
+<div class="cnt" id="CNT"></div>
+<div class="grid" id="GRID"></div>
+<div id="toast"></div>
+
+<script>
+const W = [
+  /* 🏫 أماكن */
+  {c:'places',e:'🏫',w:'الْمَدْرَسَة',t:'The School',x:'أَذهَبُ إلى الْمَدرَسَة كُلَّ يَوم.'},
+  {c:'places',e:'📚',w:'الْمَكْتَبَة',t:'The Library',x:'أَقرَأُ في الْمَكتَبَة.'},
+  {c:'places',e:'🎭',w:'الْمَسْرَح',t:'The Theatre',x:'نُشاهِدُ العَرضَ في الْمَسرَح.'},
+  {c:'places',e:'🎨',w:'غُرْفَةُ الرَّسم',t:'The Art Room',x:'أَرسُمُ في غُرفَةِ الرَّسم.'},
+  {c:'places',e:'🎵',w:'غُرْفَةُ الْمُوسِيقى',t:'The Music Room',x:'أَتعَلَّمُ الموسيقى في غُرفَةِ الموسيقى.'},
+  {c:'places',e:'💻',w:'مُخْتَبَرُ الْحَاسُوب',t:'Computer Lab',x:'أَستَخدِمُ الحاسوبَ في المُختَبَر.'},
+  {c:'places',e:'⚽',w:'الْمَلْعَب',t:'The Playground',x:'أَلعَبُ كُرَةَ القَدَمِ في الْمَلعَب.'},
+  {c:'places',e:'🍽️',w:'الْمِقْصَف',t:'The Canteen',x:'آكُلُ غَدائي في الْمِقصَف.'},
+  {c:'places',e:'🧪',w:'الْمُخْتَبَر',t:'The Laboratory',x:'أُجرِي التَّجارِبَ في الْمُختَبَر.'},
+  {c:'places',e:'🚪',w:'الاِسْتِقْبَال',t:'The Reception',x:'أَسألُ في الاِستِقبَال.'},
+  {c:'places',e:'📖',w:'الصَّف',t:'The Classroom',x:'أَتعَلَّمُ في الصَّف.'},
+
+  /* 🏃 أفعال */
+  {c:'verbs',e:'🎮',w:'أَلْعَبُ',t:'I play',x:'أَلعَبُ مَعَ أَصدِقائي في الْمَلعَب.'},
+  {c:'verbs',e:'📖',w:'أَتَعَلَّمُ',t:'I learn',x:'أَتَعلَّمُ دُروسِي كُلَّ يَوم.'},
+  {c:'verbs',e:'✏️',w:'أَكْتُبُ',t:'I write',x:'أَكتُبُ في كُرَّاسَتي.'},
+  {c:'verbs',e:'🪑',w:'أَجْلِسُ',t:'I sit',x:'أَجلِسُ عَلى الكُرسِي.'},
+  {c:'verbs',e:'🍎',w:'آكُلُ',t:'I eat',x:'آكُلُ في الْمِقصَف.'},
+  {c:'verbs',e:'🥤',w:'أَشْرَبُ',t:'I drink',x:'أَشرَبُ الماءَ في المَدرَسَة.'},
+  {c:'verbs',e:'🖌️',w:'أَرْسُمُ',t:'I draw',x:'أَرسُمُ لَوحَةً جَميلَة.'},
+  {c:'verbs',e:'🏃',w:'أَجْرِي',t:'I run',x:'أَجرِي في المَلعَب.'},
+  {c:'verbs',e:'📚',w:'أَقْرَأُ',t:'I read',x:'أَقرَأُ قِصَّةً في المَكتَبَة.'},
+  {c:'verbs',e:'🎨',w:'أُلَوِّنُ',t:'I colour',x:'أُلَوِّنُ الصُّورَةَ بِالأَلوان.'},
+
+  /* 🎨 صفات */
+  {c:'adj',e:'🐢',w:'بَطِيء/ة',t:'Slow',x:'الطِّفلُ بَطِيءٌ في المَشي.'},
+  {c:'adj',e:'🚀',w:'سَرِيع/ة',t:'Fast',x:'هو سَرِيعٌ في الجَري.'},
+  {c:'adj',e:'📍',w:'قَرِيب/ة',t:'Near',x:'الْمَدرَسَةُ قَرِيبَةٌ مِن بَيتي.'},
+  {c:'adj',e:'🌏',w:'بَعِيد/ة',t:'Far',x:'الْمَلعَبُ بَعِيدٌ عَن الصَّف.'},
+  {c:'adj',e:'📏',w:'طَوِيل/ة',t:'Tall / Long',x:'هو طَوِيلٌ جِدًّا.'},
+  {c:'adj',e:'🤏',w:'قَصِير/ة',t:'Short',x:'هي قَصِيرَةُ الشَّعر.'},
+  {c:'adj',e:'🌸',w:'جَمِيل/ة',t:'Beautiful',x:'المَدرَسَةُ جَمِيلَة.'},
+  {c:'adj',e:'📦',w:'مُرَتَّب/ة',t:'Tidy / Organised',x:'صَفِّي مُرَتَّبٌ دائِمًا.'},
+
+  /* 👁️ كلمات البصر */
+  {c:'sight',e:'🚪',w:'خَارِج',t:'Outside',x:'أَلعَبُ خَارِجَ الغُرفَة.'},
+  {c:'sight',e:'🏠',w:'دَاخِل',t:'Inside',x:'أَجلِسُ داخِلَ الصَّف.'},
+  {c:'sight',e:'🤝',w:'مَعِي',t:'With me',x:'صَدِيقِي مَعِي في الصَّف.'},
+];
+
+/* TTS */
+function getArabicVoice(){
+  const voices = window.speechSynthesis.getVoices();
+  return voices.find(v=>v.lang==='ar-SA')
+      || voices.find(v=>v.lang==='ar-AE')
+      || voices.find(v=>v.lang==='ar-EG')
+      || voices.find(v=>v.lang.startsWith('ar'))
+      || null;
+}
+
+function say(word, example){
+  if(!('speechSynthesis' in window)){ toast('⚠️ متصفحك لا يدعم ميزة الصوت'); return; }
+  window.speechSynthesis.cancel();
+  const doSpeak = () => {
+    const text = word + ' . ' + example;
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang='ar-SA'; utt.rate=0.78; utt.pitch=1.0; utt.volume=1.0;
+    const voice=getArabicVoice(); if(voice) utt.voice=voice;
+    utt.onerror=(e)=>{
+      if(e.error!=='interrupted'&&e.error!=='canceled'){
+        const utt2=new SpeechSynthesisUtterance(text);
+        utt2.lang='ar'; utt2.rate=0.78;
+        window.speechSynthesis.cancel();
+        setTimeout(()=>window.speechSynthesis.speak(utt2),200);
+      }
+    };
+    const t=setInterval(()=>{
+      if(!window.speechSynthesis.speaking){clearInterval(t);return;}
+      if(window.speechSynthesis.paused) window.speechSynthesis.resume();
+    },250);
+    setTimeout(()=>clearInterval(t),20000);
+    window.speechSynthesis.speak(utt);
+  };
+  const voices=window.speechSynthesis.getVoices();
+  if(voices.length>0){ doSpeak(); }
+  else {
+    window.speechSynthesis.onvoiceschanged=()=>{ window.speechSynthesis.onvoiceschanged=null; doSpeak(); };
+    setTimeout(doSpeak,1000);
+  }
+}
+
+let CAT='all';
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+const catLabels={places:'📍 مكان',verbs:'🏃 فعل',adj:'🎨 صفة',sight:'👁️ كلمة بصر'};
+
+function render(){
+  const grid=document.getElementById('GRID');
+  const q=document.getElementById('Q').value.trim();
+  grid.innerHTML=''; let n=0;
+  W.forEach((w,i)=>{
+    if(CAT!=='all'&&w.c!==CAT) return;
+    if(q&&!w.w.includes(q)&&!w.t.toLowerCase().includes(q.toLowerCase())&&!w.x.includes(q)) return;
+    n++;
+    const d=document.createElement('div');
+    d.className='card'; d.dataset.c=w.c;
+    d.style.animationDelay=(n*.038)+'s';
+    const sw=w.w.replace(/'/g,"&#39;");
+    const sx=w.x.replace(/'/g,"&#39;");
+    d.innerHTML=
+      `<div class="esph">${w.e}</div>`+
+      `<span class="cat-label">${catLabels[w.c]||''}</span>`+
+      `<div class="aw">${w.w}</div>`+
+      `<div class="badge">${w.t}</div>`+
+      `<div class="ex">${w.x}</div>`+
+      `<button class="sbtn" aria-label="استمع" `+
+        `ontouchstart="event.stopPropagation();play(this,'${sw}','${sx}')" `+
+        `onclick="event.stopPropagation();play(this,'${sw}','${sx}')">🔊</button>`;
+    d.addEventListener('click',()=>play(null,w.w,w.x));
+    grid.appendChild(d);
+  });
+  document.getElementById('CNT').textContent=n+' كلمة';
+  if(!n) grid.innerHTML='<div class="nores">🔍 لا توجد نتائج...</div>';
+}
+
+function play(btn,word,example){
+  const card=btn?btn.closest('.card'):null;
+  if(card){ card.classList.add('playing'); setTimeout(()=>card.classList.remove('playing'),700); }
+  if(btn){  btn.classList.add('playing');  setTimeout(()=>btn.classList.remove('playing'),600); }
+  say(word,example);
+}
+
+function setCat(c,btn){
+  CAT=c;
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  render();
+}
+
+/* floating school emojis */
+(function(){
+  const em=['🏫','📚','✏️','🎨','⚽','🎵','💻','🔬','📖','🖌️','🎭','🤝'];
+  for(let i=0;i<14;i++){
+    const s=document.createElement('div');
+    s.className='floater';
+    s.textContent=em[Math.floor(Math.random()*em.length)];
+    s.style.cssText=`left:${Math.random()*100}%;bottom:-30px;`+
+      `animation-duration:${6+Math.random()*8}s;animation-delay:${Math.random()*12}s`;
+    document.body.appendChild(s);
+  }
+})();
+
+render();
+</script>
+</body>
+</html>
